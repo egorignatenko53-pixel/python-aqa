@@ -92,3 +92,113 @@ def check_response(response):
 for stat in responses:
     result = check_response(stat)
     print(result)
+
+
+print()
+
+
+responses = [
+    '{"status": 200}',
+    '{"status": 404}',
+    '{"status": 201'
+]
+
+def check_response(response):
+    try:
+        data = json.loads(response)
+
+        if data["status"] == 200 or data["status"] == 201:
+            return "Тест пройден"
+        else:
+            return "Тест провален"
+    except json.JSONDecodeError:
+        return "Ошибка Json"
+
+for st in responses:
+    result = check_response(st)
+    print(result)
+
+print()
+
+responses = [
+    '{"status": 200}',
+    '{"status": 404}',
+    '{"status": 201}',
+    '{"status": 500}',
+    '{"status": 200',
+    '{"status": 403}'
+]
+
+def check_response(response):
+    try:
+        data = json.loads(response)
+
+        if data["status"] == 200 or data["status"] == 201:
+                return True
+        else:
+                return False
+    except json.JSONDecodeError:
+        return "Ошибка Json"
+
+passed = 0 
+failed = 0 
+
+for ans in responses:
+    result = check_response(ans)
+    if result == True:
+        passed += 1
+    elif result == "Ошибка Json":
+        print ("Ошибка Json")
+    else:
+        failed += 1
+
+print("Passed:",passed)
+print("Failed:",failed)
+
+
+print()
+
+responses = [
+    '{"status": 200}',
+    '{"status": 404}',
+    '{"status": 201}',
+    '{"status": 500}',
+    '{"status": 200}',
+    '{"status": 403}',
+    '{"status": 200}'
+]
+
+def check_response(response):
+    try:
+        data = json.loads(response)
+
+        if data["status"] == 200 or data["status"] == 201:
+            return True
+        else:
+            return False
+    except json.JSONDecodeError:
+        return "Ошибка Json"
+
+passed = 0 
+failed = 0 
+
+for an in responses:
+    result = check_response(an)
+    if result == True:
+        passed += 1 
+    elif result != True: 
+        failed += 1
+    else:
+        print ("Ошибка Json")
+
+
+if len(responses) == 0:
+    print("Ноль")
+else:
+    total = passed / len(responses)
+    pass_rate = round(total * 100, 2)
+
+
+print("Passed:",passed)
+print("Failed:",failed)
+print("Pass rate", pass_rate ,"%")
