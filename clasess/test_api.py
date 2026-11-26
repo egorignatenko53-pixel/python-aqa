@@ -63,3 +63,12 @@ def test_user_street():
 
 def test_user_zipcode_type():
     assert isinstance(data["address"]["zipcode"],str)
+
+def test_geo_type():
+    assert isinstance(data["address"]["geo"], dict)
+
+def test_geo_lat():
+    assert data["address"]["geo"]["lat"] == "-37.3159"
+
+def test_geo_lng_type():
+    assert isinstance(data["address"]["geo"]["lng"],str)
