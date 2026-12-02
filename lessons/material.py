@@ -399,3 +399,88 @@ print(new1)
 response_times = [0.4, 1.8, 2.5, 0.9, 3.2, 1.1]
 slow_responses = [response * 1000 for response in response_times if response >= 2]
 print(slow_responses)
+
+
+
+status_codes = [200, 200, 201, 404, 500, 404, 200, 201]
+
+unique_statuses = set(status_codes)
+
+print(unique_statuses)
+print(len(unique_statuses))
+
+expected_statuses = [200, 201, 404]
+actual_statuses = [200, 201, 500]
+set_a = set(expected_statuses)
+set_b = set(actual_statuses)
+
+al = set_a & set_b
+sa = set_b - set_a
+
+print(al)
+print(sa)
+
+
+expected = [200, 201, 202, 404]
+actual = [200, 201, 500, 404]
+
+set_a = set(expected)
+set_b = set(actual)
+
+al = set_a & set_b
+af = set_a - set_b
+
+print(al)
+print(af)
+
+
+
+status_codes = [200, 500, 201, 404, 200, 403, 201]
+
+result = list(filter(lambda status: status == 200 or status == 201 , status_codes))
+
+successful_codes = result
+
+print(successful_codes)
+
+
+response_times = [0.5, 1.2, 2.5, 0.8, 3.1, 1.7]
+
+fast_responses = list(filter(lambda time : time < 2, response_times))
+
+print(fast_responses)
+
+
+response_times = [4.5, 1.2, 3.8, 0.5, 2.1]
+
+sorted_time = sorted(response_times)
+revers = sorted(response_times,reverse=True)
+
+print(sorted_time)
+print(revers)
+
+responses = [
+    {"endpoint": "/users", "time": 1.5},
+    {"endpoint": "/orders", "time": 0.8},
+    {"endpoint": "/login", "time": 2.4},
+    {"endpoint": "/products", "time": 1.1}
+]
+
+sorted_responses = sorted(responses, key=lambda response : response["time"])
+
+print(sorted_responses)
+
+
+responses = [
+    {"endpoint": "/users", "time": 1.5, "status": 200},
+    {"endpoint": "/orders", "time": 0.8, "status": 500},
+    {"endpoint": "/login", "time": 2.4, "status": 200},
+    {"endpoint": "/products", "time": 1.1, "status": 201},
+    {"endpoint": "/payments", "time": 3.2, "status": 500}
+]
+
+successful = list(filter(lambda response : response["status"] == 200 or response["status"] == 201,responses))
+
+successful_responses = sorted(successful, key=lambda response : response["time"])
+
+print(successful_responses)
