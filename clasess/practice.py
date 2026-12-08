@@ -897,3 +897,39 @@ def validate_age(user):
 for ag in users:
     result = validate_age(ag)
     print(result)
+    
+    
+    
+posts = [
+    {"userId": 5},
+    {"userId": 7},
+    {"userId": 5},
+    {"userId": 7},
+    {"userId": 7}
+]
+
+post_counts = {}
+
+for post in posts:
+    user_id = post["userId"]
+    if user_id in post_counts:
+        post_counts[user_id] += 1
+    else:
+        post_counts[user_id] = 1
+
+print(post_counts)
+
+
+
+post_counts = {}
+
+for post in posts:
+    user_id = post["userId"]
+    
+    if user_id in post_counts:
+        post_counts[user_id] += 1
+    else:
+        post_counts[user_id] = 1
+
+print(post_counts)
+
