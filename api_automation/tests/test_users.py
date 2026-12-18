@@ -1,5 +1,4 @@
 from utils.assertions import check_status, check_count
-from api.users_api import get_users, get_user, get_user_posts
 from test_data.users_data import (
     USER_ID,
     EXPECTED_USERS_COUNT,
@@ -7,8 +6,8 @@ from test_data.users_data import (
 )
 
 
-def test_users(base_url):
-    response = get_users(base_url)
+def test_users(users_api):
+    response = users_api.get_users()
 
     check_status(response, 200)
 
@@ -18,8 +17,8 @@ def test_users(base_url):
 
 
 
-def test_user(base_url):
-    response = get_user(base_url,USER_ID)
+def test_user(users_api):
+    response = users_api.get_user(USER_ID)
 
     check_status(response, 200)
 
@@ -29,8 +28,8 @@ def test_user(base_url):
 
 
 
-def test_user_posts(base_url):
-    response = get_user_posts(base_url,USER_ID)
+def test_user_posts(users_api):
+    response = users_api.get_user_posts(USER_ID)
 
     check_status(response, 200) 
 
